@@ -44,8 +44,4 @@ In [the LIF population](genesis/neuron.py), each discrete step multiplies membra
 
 I use abstract simulation values for membrane state and input drive; they are not calibrated millivolts or physical currents. The configured step-to-time mapping is a model convention, not a measured physiological time scale. This LIF implementation does not solve Hodgkin–Huxley equations or model explicit voltage-gated sodium and potassium conductances.
 
-## Scope and limitations
-
-I use biological terminology as inspiration for numerical mechanisms. The modules do not establish physiological fidelity, intelligence, consciousness, or language-model accuracy. I did not release the complete autonomous runner, device-input modules, data collectors, chat code, datasets, model state, credentials, or checkpoint files. The demonstration is not a full cognitive system and does not train an agent to control a physical environment.
-
-
+The published demo covers fixed synthetic inputs and selected numerical components. The full research workspace, device-input code, data collectors, datasets, model state and checkpoints are outside this release. See the [reproducibility notes](docs/REPRODUCIBILITY.md) for the inputs, measurements and test scope.
