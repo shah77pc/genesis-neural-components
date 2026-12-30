@@ -18,7 +18,13 @@ The demo runs only fixed synthetic pulse patterns and writes measured results un
 
 ## Verified component demonstration
 
-I ran 12 synthetic component tests successfully. The fixed 24-neuron pulse example produced 60 observed spikes over 120 steps, and the separate stationary-input predictor and exact-cue memory checks produced the recorded values. See [reproducibility notes and measured CSVs](docs/REPRODUCIBILITY.md) for exact methods and limitations.
+I ran 12 synthetic component tests successfully on 2026-12-30. With fixed CPU seed 42, the three separate checks produced these recorded results:
+
+- **Pulse response:** 60 observed spikes from 24 neurons over 120 discrete steps ([measured raster](docs/pulse_response.csv)).
+- **Stationary-input prediction:** prediction error fell from 0.350000 to about 0.000814 over 18 repeated inputs ([measured errors](docs/prediction_error.csv)). This checks adaptation to one fixed pattern, not generalization.
+- **Exact-cue memory:** the four stored patterns had self-similarity approximately 1.0; cross-cue values ranged from 0.375 to 0.53125 ([measured similarities](docs/memory_similarity.csv)). This does not test noisy or unseen cues.
+
+See the [demo source](demo.py) and [reproducibility notes](docs/REPRODUCIBILITY.md) for methods and limitations.
 
 ![Genuine synthetic component measurements](docs/genesis-synthetic-components.png)
 
@@ -31,6 +37,12 @@ I ran 12 synthetic component tests successfully. The fixed 24-neuron pulse examp
 - `genesis/predictive_coding.py`, `genesis/world_model.py`: local prediction updates.
 - `genesis/gridworld.py`: an in-memory toy environment.
 - `genesis/config.py`, `genesis/utils.py`: configuration and tensor utilities.
+
+## Model units and neuron dynamics
+
+In [the LIF population](genesis/neuron.py), each discrete step multiplies membrane state by its decay factor, adds input when the neuron is not refractory, clamps the lower bound, and checks for threshold crossing. A spike resets the state and starts a refractory countdown. The [default configuration](genesis/config.py) uses a threshold of 1.0, mean per-step decay of 0.9, reset of 0.0 and a five-step refractory period.
+
+I use abstract simulation values for membrane state and input drive; they are not calibrated millivolts or physical currents. The configured step-to-time mapping is a model convention, not a measured physiological time scale. This LIF implementation does not solve Hodgkin–Huxley equations or model explicit voltage-gated sodium and potassium conductances.
 
 ## Scope and limitations
 
